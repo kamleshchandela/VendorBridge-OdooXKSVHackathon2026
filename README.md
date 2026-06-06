@@ -669,28 +669,6 @@ VendorBridge is a collaborative ERP platform developed by a dedicated engineerin
 | Atul Kumar       | Frontend Lead & UI/UX Engineer          | Frontend, Design System, User Experience         |
 | Rishikesh Singh  | Backend Lead, DevOps & Database Engineer| Backend, APIs, Security, Infrastructure          |
 
----
-
-### Acknowledgements
-
-Special thanks to all contributors, testers, and stakeholders who helped shape VendorBridge into a modern procurement management platform.
-
-<br/>
-
-<a href="https://github.com/your-org/vendorbridge/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=your-org/vendorbridge" alt="Contributors" />
-</a>
-
-<br/>
-<br/>
-
-Contributions are what make the open-source community such an amazing place. Any contributions you make are **greatly appreciated**.
-
-- 🐛 Report bugs via [GitHub Issues](https://github.com/your-org/vendorbridge/issues)
-- 💡 Suggest features via [Discussions](https://github.com/your-org/vendorbridge/discussions)
-- 🚀 Submit PRs — check out our contribution guidelines
-
-<br/>
 
 ---
 
@@ -725,7 +703,7 @@ SOFTWARE.
 <div align="center">
   <br/>
   <p>
-    <strong>Built with ❤️ for the Odoo X KSV Hackathon 2026</strong>
+    <strong>Empowering Modern Procurement & Vendor Management</strong>
   </p>
   <p>
     <sub>VendorBridge — Smart Procurement, Simplified.</sub>
