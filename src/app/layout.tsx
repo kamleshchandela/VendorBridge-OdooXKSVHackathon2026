@@ -28,7 +28,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <body className={`${inter.variable} font-sans antialiased`}>
         <TooltipProvider delay={200}>
           {children}
@@ -37,14 +37,6 @@ export default function RootLayout({
           position="top-right"
           richColors
           closeButton
-          theme="dark"
-          toastOptions={{
-            style: {
-              background: "oklch(0.18 0.012 247.839)",
-              border: "1px solid oklch(1 0 0 / 8%)",
-              color: "oklch(0.985 0.002 247.839)",
-            },
-          }}
         />
       </body>
     </html>

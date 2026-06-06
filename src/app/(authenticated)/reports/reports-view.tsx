@@ -122,7 +122,7 @@ export function ReportsView({ pos, vendors, invoices, rfqs }: {
         </Card>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 bg-white/5 dark:bg-white/[0.02] p-4 sm:p-6 rounded-xl border border-border/30">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 bg-card/50 dark:bg-card/20 p-4 sm:p-6 rounded-xl border border-border/30">
         
         {/* SPEND BY CATEGORY */}
         <div className="bg-card rounded-xl p-5 border border-border/40 shadow-sm">
