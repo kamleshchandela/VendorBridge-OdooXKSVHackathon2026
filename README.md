@@ -64,38 +64,6 @@ From vendor onboarding to invoice settlement, VendorBridge automates every stage
 
 <br/>
 
----
-
-## Screenshots
-
-<div align="center">
-  <table>
-    <tr>
-      <td><img src="assets/dashboard.png" alt="Dashboard" width="400"/></td>
-      <td><img src="assets/vendors.png" alt="Vendors" width="400"/></td>
-    </tr>
-    <tr>
-      <td align="center"><em>Procurement Dashboard — Real-time KPIs & spending trends</em></td>
-      <td align="center"><em>Vendor Directory — Profile management & performance tracking</em></td>
-    </tr>
-    <tr>
-      <td><img src="assets/rfq.png" alt="RFQ Management" width="400"/></td>
-      <td><img src="assets/approvals.png" alt="Approvals" width="400"/></td>
-    </tr>
-    <tr>
-      <td align="center"><em>RFQ Management — Multi-step creation & vendor assignment</em></td>
-      <td align="center"><em>Approval Engine — Multi-level workflow with audit trail</em></td>
-    </tr>
-    <tr>
-      <td colspan="2"><img src="assets/reports.png" alt="Reports" width="100%"/></td>
-    </tr>
-    <tr>
-      <td colspan="2" align="center"><em>Analytics & Reporting — Spend analysis, vendor metrics & export</em></td>
-    </tr>
-  </table>
-</div>
-
-<br/>
 
 ---
 
@@ -636,7 +604,78 @@ VendorBridge was built for teams that need powerful procurement capabilities wit
 
 ---
 
-## Contributors
+## Team & Contributors
+
+### Core Development Team
+
+---
+
+#### 👨‍💼 Kamlesh Chandela
+
+**Project Lead • Full Stack Developer • Product Architect**
+
+Responsibilities:
+
+* Project Architecture Design
+* ERP Workflow Planning
+* Next.js Development
+* Supabase Integration
+* UI/UX Direction
+* Procurement System Logic
+
+---
+
+#### 👨‍💻 Atul Kumar
+
+**Frontend Lead • UI/UX Engineer**
+
+Responsibilities:
+
+* Frontend Architecture
+* Dashboard Development
+* Design System Implementation
+* Responsive UI Development
+* Tailwind CSS & shadcn/ui Integration
+* User Experience Optimization
+* Component Library Management
+* Accessibility & Performance Improvements
+
+---
+
+#### 👨‍🔧 Rishikesh Singh
+
+**Backend Lead • DevOps & Database Engineer**
+
+Responsibilities:
+
+* Backend Architecture
+* Database Design & Optimization
+* Supabase Management
+* API Development & Integration
+* Authentication & Authorization
+* Security & RLS Policy Management
+* Deployment & Infrastructure
+* Performance Monitoring & Scalability
+
+---
+
+### Collaboration
+
+VendorBridge is a collaborative ERP platform developed by a dedicated engineering team focused on building modern procurement and vendor management solutions for enterprises.
+
+| Team Member      | Role                                    | Responsibility                                    |
+| ---------------- | --------------------------------------- | ------------------------------------------------ |
+| Kamlesh Chandela | Project Lead & Full Stack Developer     | Architecture, Product Design, Development        |
+| Atul Kumar       | Frontend Lead & UI/UX Engineer          | Frontend, Design System, User Experience         |
+| Rishikesh Singh  | Backend Lead, DevOps & Database Engineer| Backend, APIs, Security, Infrastructure          |
+
+---
+
+### Acknowledgements
+
+Special thanks to all contributors, testers, and stakeholders who helped shape VendorBridge into a modern procurement management platform.
+
+<br/>
 
 <a href="https://github.com/your-org/vendorbridge/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=your-org/vendorbridge" alt="Contributors" />
@@ -696,3 +735,4 @@ SOFTWARE.
     <a href="#">⬆ Back to Top</a>
   </p>
 </div>
+
