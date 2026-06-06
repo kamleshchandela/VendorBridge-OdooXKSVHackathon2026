@@ -20,10 +20,10 @@ export default async function VendorInvoices() {
 
   function getStatusColor(status: string) {
     const m: Record<string, string> = {
-      generated: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
-      paid: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-      overdue: 'bg-red-500/10 text-red-400 border-red-500/20',
-      pending_payment: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
+      generated: 'bg-blue-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
+      paid: 'bg-emerald-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
+      overdue: 'bg-red-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
+      pending_payment: 'bg-amber-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
     }
     return m[status] ?? ''
   }
@@ -31,7 +31,7 @@ export default async function VendorInvoices() {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold tracking-tight">Invoices</h1>
-      <Card className="bg-card/50 border-border/40">
+      <Card className="bg-card dark:bg-card/50 border-border/40">
         <CardContent className="p-0">
           {!invoices || invoices.length === 0 ? (
             <div className="text-center py-16">

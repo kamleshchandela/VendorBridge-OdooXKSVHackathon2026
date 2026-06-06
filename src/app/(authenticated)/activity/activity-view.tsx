@@ -23,10 +23,10 @@ export function ActivityView({ logs }: { logs: any[] }) {
 
   function getEntityColor(type: string) {
     const colors: Record<string, string> = {
-      rfq: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
+      rfq: 'bg-blue-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
       quotation: 'bg-purple-500/10 text-purple-400 border-purple-500/20',
-      approval: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
-      po: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
+      approval: 'bg-amber-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
+      po: 'bg-emerald-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
       invoice: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20',
       vendor: 'bg-teal-500/10 text-teal-400 border-teal-500/20',
     }
@@ -70,7 +70,7 @@ export function ActivityView({ logs }: { logs: any[] }) {
         </TabsList>
       </Tabs>
 
-      <Card className="bg-card/50 border-border/40">
+      <Card className="bg-card dark:bg-card/50 border-border/40">
         <CardContent className="p-0">
           {!filteredLogs || filteredLogs.length === 0 ? (
             <div className="text-center py-16">
@@ -97,7 +97,7 @@ export function ActivityView({ logs }: { logs: any[] }) {
                       </span>
                     </div>
                   </div>
-                  <span className="text-xs text-muted-foreground whitespace-nowrap bg-muted/30 px-2 py-1 rounded-md">
+                  <span className="text-xs text-muted-foreground whitespace-nowrap bg-slate-100 dark:bg-muted/30 px-2 py-1 rounded-md">
                     {timeAgo(log.created_at)}
                   </span>
                 </div>

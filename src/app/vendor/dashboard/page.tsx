@@ -41,7 +41,7 @@ export default async function VendorDashboard() {
         <p className="text-muted-foreground mt-1">
           Welcome, <span className="text-foreground font-medium">{vendor.company_name}</span>
           {' · '}
-          <Badge variant="outline" className={vendor.status === 'active' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-amber-500/10 text-amber-400 border-amber-500/20'}>
+          <Badge variant="outline" className={vendor.status === 'active' ? 'bg-emerald-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20' : 'bg-amber-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20'}>
             {vendor.status.charAt(0).toUpperCase() + vendor.status.slice(1)}
           </Badge>
         </p>
@@ -49,7 +49,7 @@ export default async function VendorDashboard() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {kpis.map(kpi => (
-          <Card key={kpi.title} className="bg-card/50 border-border/40">
+          <Card key={kpi.title} className="bg-card dark:bg-card/50 border-border/40">
             <CardContent className="p-5">
               <div className={`w-10 h-10 rounded-lg bg-${kpi.color}-500/10 border border-${kpi.color}-500/20 flex items-center justify-center`}>
                 <kpi.icon className={`w-5 h-5 text-${kpi.color}-400`} />
@@ -62,16 +62,16 @@ export default async function VendorDashboard() {
       </div>
 
       {/* Performance Card */}
-      <Card className="bg-card/50 border-border/40">
+      <Card className="bg-card dark:bg-card/50 border-border/40">
         <CardContent className="p-5">
           <div className="flex items-center gap-2 mb-4">
-            <TrendingUp className="w-5 h-5 text-emerald-400" />
+            <TrendingUp className="w-5 h-5 text--600 dark:text--400" />
             <h2 className="text-lg font-semibold">Your Performance</h2>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-6">
             <div>
               <p className="text-xs text-muted-foreground">Rating</p>
-              <p className="text-xl font-bold text-amber-400">{Number(vendor.rating).toFixed(1)} / 5.0</p>
+              <p className="text-xl font-bold text--600 dark:text--400">{Number(vendor.rating).toFixed(1)} / 5.0</p>
             </div>
             <div>
               <p className="text-xs text-muted-foreground">Total POs</p>
@@ -79,7 +79,7 @@ export default async function VendorDashboard() {
             </div>
             <div>
               <p className="text-xs text-muted-foreground">Total Spend</p>
-              <p className="text-xl font-bold text-emerald-400">₹{Number(vendor.total_spend).toLocaleString('en-IN')}</p>
+              <p className="text-xl font-bold text--600 dark:text--400">₹{Number(vendor.total_spend).toLocaleString('en-IN')}</p>
             </div>
           </div>
         </CardContent>

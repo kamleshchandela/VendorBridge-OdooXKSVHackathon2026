@@ -12,9 +12,13 @@ import { Badge } from '@/components/ui/badge'
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue
 } from '@/components/ui/select'
-import { Plus, Trash2, Save, Send, Loader2, FileText, Package, Users, ArrowLeft, Paperclip, UploadCloud } from 'lucide-react'
+import { Plus, Trash2, Save, Send, Loader2, FileText, Package, Users, ArrowLeft, Paperclip, UploadCloud, CalendarIcon, X } from 'lucide-react'
 import { toast } from 'sonner'
 import Link from 'next/link'
+import { format } from 'date-fns'
+import { Calendar } from '@/components/ui/calendar'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { cn } from '@/lib/utils'
 
 const CATEGORIES = ['IT', 'Furniture', 'Logistics', 'Software', 'Stationery', 'Other']
 const UNITS = ['Nos', 'Kg', 'Ltr', 'Box', 'Set', 'Piece', 'Meter', 'Pack']
@@ -39,6 +43,8 @@ export function RfqCreateForm({ vendors }: { vendors: Vendor[] }) {
   const [category, setCategory] = useState('')
   const [filterByCategory, setFilterByCategory] = useState(true)
   const [selectedVendors, setSelectedVendors] = useState<string[]>([])
+  const [deadline, setDeadline] = useState<Date>()
+  const [attachments, setAttachments] = useState<File[]>([])
   const [lineItems, setLineItems] = useState<LineItem[]>([
     { id: crypto.randomUUID(), item_name: '', quantity: 1, unit: 'Nos', description: '' },
   ])
@@ -92,10 +98,16 @@ export function RfqCreateForm({ vendors }: { vendors: Vendor[] }) {
     const form = document.getElementById('rfq-form') as HTMLFormElement
     const formData = new FormData(form)
 
+    if (!deadline) {
+      toast.error('Please select a deadline')
+      setLoading(false)
+      return
+    }
+
     const data = {
       title: formData.get('title') as string,
       category,
-      deadline: formData.get('deadline') as string,
+      deadline: deadline.toISOString(),
       description: formData.get('description') as string,
       lineItems: lineItems.map(item => ({
         item_name: item.item_name,
@@ -132,10 +144,10 @@ export function RfqCreateForm({ vendors }: { vendors: Vendor[] }) {
 
       <form id="rfq-form" className="space-y-6">
         {/* Basic Info */}
-        <Card className="bg-card/50 border-border/40">
+        <Card className="bg-card dark:bg-card/50 border-border/40">
           <CardHeader className="pb-4">
             <CardTitle className="flex items-center gap-2 text-base">
-              <FileText className="w-4 h-4 text-emerald-400" />
+              <FileText className="w-4 h-4 text--600 dark:text--400" />
               Basic Information
             </CardTitle>
           </CardHeader>
@@ -154,9 +166,33 @@ export function RfqCreateForm({ vendors }: { vendors: Vendor[] }) {
                   </SelectContent>
                 </Select>
               </div>
-              <div className="space-y-2">
+              <div className="space-y-2 flex flex-col">
                 <Label htmlFor="deadline">Deadline *</Label>
-                <Input id="deadline" name="deadline" type="date" required min={new Date(Date.now() + 86400000).toISOString().split('T')[0]} className="bg-muted/50" />
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button
+                      variant={"outline"}
+                      className={cn(
+                        "w-full justify-start text-left font-normal bg-muted/50",
+                        !deadline && "text-muted-foreground"
+                      )}
+                    >
+                      <CalendarIcon className="mr-2 h-4 w-4" />
+                      {deadline ? format(deadline, "PPP") : <span>Pick a date</span>}
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-auto p-0">
+                    <Calendar
+                      mode="single"
+                      selected={deadline}
+                      onSelect={setDeadline}
+                      disabled={(date) => date < new Date()}
+                      initialFocus
+                    />
+                  </PopoverContent>
+                </Popover>
+                {/* Hidden input to satisfy form submission if needed, though we use state */}
+                <input type="hidden" name="deadline" value={deadline ? deadline.toISOString() : ''} />
               </div>
             </div>
             <div className="space-y-2">
@@ -167,11 +203,11 @@ export function RfqCreateForm({ vendors }: { vendors: Vendor[] }) {
         </Card>
 
         {/* Line Items */}
-        <Card className="bg-card/50 border-border/40">
+        <Card className="bg-card dark:bg-card/50 border-border/40">
           <CardHeader className="pb-4">
             <div className="flex items-center justify-between">
               <CardTitle className="flex items-center gap-2 text-base">
-                <Package className="w-4 h-4 text-blue-400" />
+                <Package className="w-4 h-4 text--600 dark:text--400" />
                 Items Required
               </CardTitle>
               <Button type="button" variant="outline" size="sm" onClick={addLineItem} id="add-line-item">
@@ -229,28 +265,70 @@ export function RfqCreateForm({ vendors }: { vendors: Vendor[] }) {
         </Card>
 
         {/* Attachments */}
-        <Card className="bg-card/50 border-border/40">
+        <Card className="bg-card dark:bg-card/50 border-border/40">
           <CardHeader className="pb-4">
             <CardTitle className="flex items-center gap-2 text-base">
-              <Paperclip className="w-4 h-4 text-emerald-400" />
+              <Paperclip className="w-4 h-4 text--600 dark:text--400" />
               Attachments
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="border-2 border-dashed border-border/40 rounded-lg p-6 flex flex-col items-center justify-center text-center bg-muted/20 hover:bg-muted/40 transition-colors cursor-pointer" onClick={() => document.getElementById('rfq-attachments')?.click()}>
+            <div 
+              className="border-2 border-dashed border-border/40 rounded-lg p-6 flex flex-col items-center justify-center text-center bg-muted/20 hover:bg-muted/40 transition-colors cursor-pointer" 
+              onClick={() => document.getElementById('rfq-attachments')?.click()}
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e) => {
+                e.preventDefault()
+                if (e.dataTransfer.files) {
+                  setAttachments(prev => [...prev, ...Array.from(e.dataTransfer.files)])
+                }
+              }}
+            >
               <UploadCloud className="w-8 h-8 text-muted-foreground mb-3" />
               <p className="text-sm font-medium">Drag & drop files or click to upload</p>
               <p className="text-xs text-muted-foreground mt-1">Support for PDF, DOCX, XLSX, JPG, PNG (Max 10MB)</p>
-              <Input type="file" multiple className="hidden" id="rfq-attachments" />
+              <Input 
+                type="file" 
+                multiple 
+                className="hidden" 
+                id="rfq-attachments" 
+                onChange={(e) => {
+                  if (e.target.files) {
+                    setAttachments(prev => [...prev, ...Array.from(e.target.files!)])
+                  }
+                }}
+              />
               <Button type="button" variant="outline" size="sm" className="mt-4" onClick={(e) => { e.stopPropagation(); document.getElementById('rfq-attachments')?.click(); }}>
                 Select Files
               </Button>
             </div>
+            {attachments.length > 0 && (
+              <div className="mt-4 space-y-2">
+                {attachments.map((file, idx) => (
+                  <div key={idx} className="flex items-center justify-between p-2 rounded-md bg-slate-100 dark:bg-muted/30 border border-border/40 text-sm">
+                    <div className="flex items-center gap-2 truncate">
+                      <FileText className="w-4 h-4 text-primary" />
+                      <span className="truncate">{file.name}</span>
+                      <span className="text-xs text-muted-foreground">({(file.size / 1024 / 1024).toFixed(2)} MB)</span>
+                    </div>
+                    <Button 
+                      type="button" 
+                      variant="ghost" 
+                      size="icon" 
+                      className="h-6 w-6 text-muted-foreground hover:text-destructive"
+                      onClick={() => setAttachments(prev => prev.filter((_, i) => i !== idx))}
+                    >
+                      <X className="w-3 h-3" />
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            )}
           </CardContent>
         </Card>
 
         {/* Vendor Assignment */}
-        <Card className="bg-card/50 border-border/40">
+        <Card className="bg-card dark:bg-card/50 border-border/40">
           <CardHeader className="pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <CardTitle className="flex items-center gap-2 text-base">
               <Users className="w-4 h-4 text-purple-400" />
@@ -276,7 +354,7 @@ export function RfqCreateForm({ vendors }: { vendors: Vendor[] }) {
                       type="button"
                       variant="outline"
                       size="sm"
-                      className="text-xs h-7 px-2 bg-emerald-500/10 text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/20"
+                      className="text-xs h-7 px-2 bg-emerald-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20 hover:bg-emerald-500/20"
                       onClick={selectAllMatching}
                     >
                       Select All {category}
@@ -334,7 +412,7 @@ export function RfqCreateForm({ vendors }: { vendors: Vendor[] }) {
                         <div className="flex items-center justify-between gap-1">
                           <p className="text-sm font-medium truncate">{vendor.company_name}</p>
                           {isCategoryMatch && (
-                            <Badge variant="outline" className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 text-[9px] px-1 h-4">
+                            <Badge variant="outline" className="bg-emerald-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20 text-[9px] px-1 h-4">
                               Match
                             </Badge>
                           )}

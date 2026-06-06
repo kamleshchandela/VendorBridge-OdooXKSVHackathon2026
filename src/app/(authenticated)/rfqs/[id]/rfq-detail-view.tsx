@@ -21,15 +21,15 @@ import { toast } from 'sonner'
 
 function getStatusBadge(status: string) {
   const styles: Record<string, string> = {
-    draft: 'bg-slate-500/10 text-slate-400 border-slate-500/20',
-    published: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
+    draft: 'bg-slate-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
+    published: 'bg-blue-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
     responses_open: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20',
-    quotation_closed: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
+    quotation_closed: 'bg-amber-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
     vendor_selected: 'bg-purple-500/10 text-purple-400 border-purple-500/20',
-    approval_pending: 'bg-orange-500/10 text-orange-400 border-orange-500/20',
-    approved: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-    rejected: 'bg-red-500/10 text-red-400 border-red-500/20',
-    po_generated: 'bg-green-500/10 text-green-400 border-green-500/20',
+    approval_pending: 'bg-orange-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
+    approved: 'bg-emerald-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
+    rejected: 'bg-red-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
+    po_generated: 'bg-green-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
     completed: 'bg-teal-500/10 text-teal-400 border-teal-500/20',
   }
   return (
@@ -45,7 +45,7 @@ export function RfqDetailView({ rfq, userRole }: { rfq: any; userRole: string })
   const [sortBy, setSortBy] = useState('price')
   const [filterRating, setFilterRating] = useState('0')
 
-  const canManage = userRole === 'procurement_officer' || userRole === 'admin'
+  const canManage = ['procurement_officer', 'admin', 'manager'].includes(userRole)
   const isPastDeadline = new Date(rfq.deadline) < new Date()
   const hasQuotations = rfq.quotations && rfq.quotations.length > 0
   const submittedQuotations = (rfq.quotations ?? []).filter((q: any) => ['submitted', 'modified'].includes(q.status))
@@ -138,7 +138,7 @@ export function RfqDetailView({ rfq, userRole }: { rfq: any; userRole: string })
         {/* Left: RFQ Details */}
         <div className="lg:col-span-2 space-y-6">
           {/* Info Card */}
-          <Card className="bg-card/50 border-border/40">
+          <Card className="bg-card dark:bg-card/50 border-border/40">
             <CardContent className="p-5">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 <div>
@@ -149,10 +149,10 @@ export function RfqDetailView({ rfq, userRole }: { rfq: any; userRole: string })
                   <p className="text-xs text-muted-foreground">Deadline</p>
                   <div className="flex items-center gap-1 mt-1">
                     <Calendar className="w-3 h-3 text-muted-foreground" />
-                    <span className={`text-sm font-medium ${isPastDeadline ? 'text-red-400' : ''}`}>
+                    <span className={`text-sm font-medium ${isPastDeadline ? 'text--600 dark:text--400' : ''}`}>
                       {new Date(rfq.deadline).toLocaleDateString('en-IN')}
                     </span>
-                    {isPastDeadline && <AlertTriangle className="w-3 h-3 text-red-400" />}
+                    {isPastDeadline && <AlertTriangle className="w-3 h-3 text--600 dark:text--400" />}
                   </div>
                 </div>
                 <div>
@@ -180,10 +180,10 @@ export function RfqDetailView({ rfq, userRole }: { rfq: any; userRole: string })
           </Card>
 
           {/* Line Items */}
-          <Card className="bg-card/50 border-border/40">
+          <Card className="bg-card dark:bg-card/50 border-border/40">
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2 text-base">
-                <Package className="w-4 h-4 text-blue-400" />
+                <Package className="w-4 h-4 text--600 dark:text--400" />
                 Items Required ({rfq.line_items?.length ?? 0})
               </CardTitle>
             </CardHeader>
@@ -213,7 +213,7 @@ export function RfqDetailView({ rfq, userRole }: { rfq: any; userRole: string })
 
           {/* Quotation Comparison */}
           {hasQuotations && (
-            <Card className="bg-card/50 border-border/40">
+            <Card className="bg-card dark:bg-card/50 border-border/40">
               <CardHeader className="pb-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <CardTitle className="flex items-center gap-2 text-base">
                   <MessageSquareText className="w-4 h-4 text-purple-400" />
@@ -253,7 +253,7 @@ export function RfqDetailView({ rfq, userRole }: { rfq: any; userRole: string })
                       <th className="text-center py-2.5 px-4 text-xs font-medium text-muted-foreground uppercase">Delivery</th>
                       <th className="text-center py-2.5 px-4 text-xs font-medium text-muted-foreground uppercase">Rating</th>
                       <th className="text-center py-2.5 px-4 text-xs font-medium text-muted-foreground uppercase">Status</th>
-                      {canManage && ['quotation_closed', 'responses_open'].includes(rfq.status) && (
+                      {canManage && ['published', 'quotation_closed', 'responses_open'].includes(rfq.status) && (
                         <th className="text-right py-2.5 px-4 text-xs font-medium text-muted-foreground uppercase">Action</th>
                       )}
                     </tr>
@@ -267,7 +267,7 @@ export function RfqDetailView({ rfq, userRole }: { rfq: any; userRole: string })
                             <td className="py-2.5 px-4">
                               <div className="flex items-center gap-2">
                                 <span className="font-medium">{q.vendor?.company_name}</span>
-                                {isCheapest && <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 text-[10px]">Best Price</Badge>}
+                                {isCheapest && <Badge className="bg-emerald-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20 text-[10px]">Best Price</Badge>}
                               </div>
                               <p className="text-xs text-muted-foreground">{q.quotation_number}</p>
                             </td>
@@ -277,12 +277,12 @@ export function RfqDetailView({ rfq, userRole }: { rfq: any; userRole: string })
                             <td className="py-2.5 px-4 text-center">{q.delivery_days ? `${q.delivery_days}d` : '-'}</td>
                             <td className="py-2.5 px-4 text-center">
                               <div className="flex items-center justify-center gap-1">
-                                <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
+                                <Star className="w-3 h-3 text--600 dark:text--400 fill-amber-400" />
                                 <span className="text-xs">{Number(q.vendor?.rating ?? 0).toFixed(1)}</span>
                               </div>
                             </td>
                             <td className="py-2.5 px-4 text-center">{getStatusBadge(q.status)}</td>
-                            {canManage && ['quotation_closed', 'responses_open'].includes(rfq.status) && (
+                            {canManage && ['published', 'quotation_closed', 'responses_open'].includes(rfq.status) && (
                               <td className="py-2.5 px-4 text-right">
                                 {q.status === 'submitted' && (
                                   <Button
@@ -315,10 +315,10 @@ export function RfqDetailView({ rfq, userRole }: { rfq: any; userRole: string })
 
         {/* Right: Assigned Vendors */}
         <div className="space-y-6">
-          <Card className="bg-card/50 border-border/40">
+          <Card className="bg-card dark:bg-card/50 border-border/40">
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2">
-                <User className="w-4 h-4 text-emerald-400" />
+                <User className="w-4 h-4 text--600 dark:text--400" />
                 Assigned Vendors ({rfq.vendor_assignments?.length ?? 0})
               </CardTitle>
             </CardHeader>
@@ -329,7 +329,7 @@ export function RfqDetailView({ rfq, userRole }: { rfq: any; userRole: string })
                 </div>
               ) : (
                 <div className="divide-y divide-border/20">
-                  {(rfq.vendor_assignments ?? []).map((va: any) => (
+                  {((rfq.vendor_assignments ?? []).filter((v: any, i: number, a: any[]) => a.findIndex(t => (t.vendor?.id === v.vendor?.id)) === i)).map((va: any) => (
                     <div key={va.id} className="flex items-center gap-3 p-3 hover:bg-muted/10 transition-colors">
                       <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-xs font-semibold text-primary">
                         {va.vendor?.company_name?.charAt(0)}
@@ -339,15 +339,15 @@ export function RfqDetailView({ rfq, userRole }: { rfq: any; userRole: string })
                         <div className="flex items-center gap-2 mt-0.5">
                           <Badge variant="secondary" className="text-[10px]">{va.vendor?.category}</Badge>
                           <div className="flex items-center gap-1">
-                            <Star className="w-2.5 h-2.5 text-amber-400 fill-amber-400" />
+                            <Star className="w-2.5 h-2.5 text--600 dark:text--400 fill-amber-400" />
                             <span className="text-[10px] text-muted-foreground">{Number(va.vendor?.rating ?? 0).toFixed(1)}</span>
                           </div>
                         </div>
                       </div>
                       <Badge variant="outline" className={`text-[10px] ${
-                        va.status === 'submitted' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' :
-                        va.status === 'pending' ? 'bg-amber-500/10 text-amber-400 border-amber-500/20' :
-                        'bg-slate-500/10 text-slate-400 border-slate-500/20'
+                        va.status === 'submitted' ? 'bg-emerald-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20' :
+                        va.status === 'pending' ? 'bg-amber-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20' :
+                        'bg-slate-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20'
                       }`}>
                         {(va.status ?? 'pending').charAt(0).toUpperCase() + (va.status ?? 'pending').slice(1)}
                       </Badge>
@@ -359,12 +359,12 @@ export function RfqDetailView({ rfq, userRole }: { rfq: any; userRole: string })
           </Card>
 
           {/* Status Timeline */}
-          <Card className="bg-card/50 border-border/40">
+          <Card className="bg-card dark:bg-card/50 border-border/40">
             <CardHeader className="pb-3">
               <CardTitle className="text-base">Status Timeline</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="space-y-3">
+              <div className="space-y-0 pl-2">
                 {[
                   { status: 'draft', label: 'Created', active: true },
                   { status: 'published', label: 'Published', active: ['published', 'responses_open', 'quotation_closed', 'vendor_selected', 'approval_pending', 'approved', 'po_generated', 'completed'].includes(rfq.status) },
@@ -373,20 +373,22 @@ export function RfqDetailView({ rfq, userRole }: { rfq: any; userRole: string })
                   { status: 'approved', label: 'Approved', active: ['approved', 'po_generated', 'completed'].includes(rfq.status) },
                   { status: 'po_generated', label: 'PO Generated', active: ['po_generated', 'completed'].includes(rfq.status) },
                 ].map((step, idx) => (
-                  <div key={step.status} className="flex items-center gap-3">
-                    <div className={`w-3 h-3 rounded-full border-2 flex-shrink-0 ${
-                      step.active ? 'border-primary bg-primary' : 'border-muted-foreground/30'
+                  <div key={step.status} className="relative pl-6 pb-6 last:pb-0">
+                    {idx < 5 && (
+                      <div className={`absolute left-1.5 top-2 bottom-[-8px] w-[2px] ${step.active ? 'bg-primary/50' : 'bg-muted-foreground/20'}`} />
+                    )}
+                    <div className={`absolute left-0 top-1 w-3.5 h-3.5 rounded-full border-2 bg-background z-10 ${
+                      step.active ? 'border-primary bg-primary text-primary' : 'border-muted-foreground/30'
                     }`} />
-                    {idx < 5 && <div className={`absolute ml-[5px] w-0.5 h-6 ${step.active ? 'bg-primary/30' : 'bg-muted-foreground/10'}`} style={{ marginTop: '24px' }} />}
-                    <span className={`text-sm ${step.active ? 'text-foreground font-medium' : 'text-muted-foreground'}`}>
+                    <span className={`text-sm block leading-none pt-0.5 ${step.active ? 'text-foreground font-medium' : 'text-muted-foreground'}`}>
                       {step.label}
                     </span>
                   </div>
                 ))}
                 {rfq.status === 'rejected' && (
-                  <div className="flex items-center gap-3">
-                    <div className="w-3 h-3 rounded-full border-2 border-red-400 bg-red-400 flex-shrink-0" />
-                    <span className="text-sm text-red-400 font-medium">Rejected</span>
+                  <div className="relative pl-6 pt-6">
+                    <div className="absolute left-0 top-6.5 w-3.5 h-3.5 rounded-full border-2 border-red-400 bg-red-400 z-10" />
+                    <span className="text-sm text--600 dark:text--400 font-medium block leading-none pt-0.5">Rejected</span>
                   </div>
                 )}
               </div>

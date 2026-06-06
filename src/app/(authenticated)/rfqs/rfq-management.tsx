@@ -27,15 +27,15 @@ const STATUS_TABS = ['All', 'Draft', 'Published', 'Active', 'Closed', 'Completed
 
 function getStatusBadge(status: string) {
   const styles: Record<string, string> = {
-    draft: 'bg-slate-500/10 text-slate-400 border-slate-500/20',
-    published: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
+    draft: 'bg-slate-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
+    published: 'bg-blue-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
     responses_open: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20',
-    quotation_closed: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
+    quotation_closed: 'bg-amber-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
     vendor_selected: 'bg-purple-500/10 text-purple-400 border-purple-500/20',
-    approval_pending: 'bg-orange-500/10 text-orange-400 border-orange-500/20',
-    approved: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-    rejected: 'bg-red-500/10 text-red-400 border-red-500/20',
-    po_generated: 'bg-green-500/10 text-green-400 border-green-500/20',
+    approval_pending: 'bg-orange-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
+    approved: 'bg-emerald-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
+    rejected: 'bg-red-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
+    po_generated: 'bg-green-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
     completed: 'bg-teal-500/10 text-teal-400 border-teal-500/20',
   }
   return (
@@ -97,7 +97,7 @@ export function RfqManagement({ rfqs, userRole }: { rfqs: RFQ[]; userRole: strin
         </TabsList>
       </Tabs>
 
-      <Card className="bg-card/50 border-border/40">
+      <Card className="bg-card dark:bg-card/50 border-border/40">
         <CardContent className="p-0">
           {filtered.length === 0 ? (
             <div className="text-center py-16">

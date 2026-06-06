@@ -14,11 +14,11 @@ import { toast } from 'sonner'
 
 function getStatusBadge(status: string) {
   const styles: Record<string, string> = {
-    generated: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
+    generated: 'bg-blue-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
     sent: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20',
-    accepted: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-    delivered: 'bg-green-500/10 text-green-400 border-green-500/20',
-    closed: 'bg-slate-500/10 text-slate-400 border-slate-500/20',
+    accepted: 'bg-emerald-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
+    delivered: 'bg-green-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
+    closed: 'bg-slate-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
   }
   return (
     <Badge variant="outline" className={`text-xs ${styles[status] ?? ''}`}>
@@ -60,7 +60,7 @@ export function POManagement({ pos }: { pos: any[] }) {
         <Input placeholder="Search POs..." value={search} onChange={e => setSearch(e.target.value)} className="pl-9 bg-muted/50" />
       </div>
 
-      <Card className="bg-card/50 border-border/40">
+      <Card className="bg-card shadow-sm border-border/60">
         <CardContent className="p-0">
           {filtered.length === 0 ? (
             <div className="text-center py-16">
@@ -71,15 +71,15 @@ export function POManagement({ pos }: { pos: any[] }) {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-border/40">
-                    <th className="text-left py-3 px-4 text-xs font-medium text-muted-foreground uppercase">PO#</th>
-                    <th className="text-left py-3 px-4 text-xs font-medium text-muted-foreground uppercase">RFQ</th>
-                    <th className="text-left py-3 px-4 text-xs font-medium text-muted-foreground uppercase">Vendor</th>
-                    <th className="text-right py-3 px-4 text-xs font-medium text-muted-foreground uppercase">Amount</th>
-                    <th className="text-center py-3 px-4 text-xs font-medium text-muted-foreground uppercase">Status</th>
-                    <th className="text-center py-3 px-4 text-xs font-medium text-muted-foreground uppercase">Invoice</th>
-                    <th className="text-right py-3 px-4 text-xs font-medium text-muted-foreground uppercase">Date</th>
-                    <th className="text-right py-3 px-4 text-xs font-medium text-muted-foreground uppercase">Actions</th>
+                  <tr className="border-b border-border/60 bg-slate-100 dark:bg-muted/30">
+                    <th className="text-left py-4 px-4 font-semibold text-muted-foreground uppercase">PO#</th>
+                    <th className="text-left py-4 px-4 font-semibold text-muted-foreground uppercase">RFQ</th>
+                    <th className="text-left py-4 px-4 font-semibold text-muted-foreground uppercase">Vendor</th>
+                    <th className="text-right py-4 px-4 font-semibold text-muted-foreground uppercase">Amount</th>
+                    <th className="text-center py-4 px-4 font-semibold text-muted-foreground uppercase">Status</th>
+                    <th className="text-center py-4 px-4 font-semibold text-muted-foreground uppercase">Invoice</th>
+                    <th className="text-right py-4 px-4 font-semibold text-muted-foreground uppercase">Date</th>
+                    <th className="text-right py-4 px-4 font-semibold text-muted-foreground uppercase">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -97,7 +97,7 @@ export function POManagement({ pos }: { pos: any[] }) {
                         <td className="py-3 px-4 text-center">{getStatusBadge(po.status)}</td>
                         <td className="py-3 px-4 text-center">
                           {hasInvoice ? (
-                            <Badge variant="outline" className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 text-[10px]">
+                            <Badge variant="outline" className="bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text--600 dark:text--400 border-emerald-200 dark:border--600/30 dark:border--500/20 text-[10px] font-medium">
                               <Receipt className="w-2.5 h-2.5 mr-1" />
                               {po.invoice[0].invoice_number}
                             </Badge>
@@ -112,12 +112,11 @@ export function POManagement({ pos }: { pos: any[] }) {
                           {!hasInvoice && (
                             <Button
                               size="sm"
-                              variant="outline"
                               onClick={() => handleGenInvoice(po.id)}
                               disabled={genLoading === po.id}
-                              className="text-xs"
+                              className="text-xs bg-emerald-600 hover:bg-emerald-700 text-white"
                             >
-                              {genLoading === po.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <Receipt className="w-3 h-3 mr-1" />}
+                              {genLoading === po.id ? <Loader2 className="w-3 h-3 animate-spin mr-1" /> : <Receipt className="w-3 h-3 mr-1" />}
                               Gen Invoice
                             </Button>
                           )}

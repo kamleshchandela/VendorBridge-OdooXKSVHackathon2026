@@ -86,7 +86,7 @@ export default function RegisterPage() {
         <div className="relative z-10 max-w-lg">
           <div className="flex items-center gap-3 mb-8">
             <div className="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center glow-emerald">
-              <Zap className="w-6 h-6 text-emerald-400" />
+              <Zap className="w-6 h-6 text--600 dark:text--400" />
             </div>
             <span className="text-2xl font-bold text-white tracking-tight">VendorBridge</span>
           </div>
@@ -96,7 +96,7 @@ export default function RegisterPage() {
             <span className="text-gradient">Modern</span>{' '}
             Procurement Platform
           </h1>
-          <p className="text-lg text-slate-400 mb-8 leading-relaxed">
+          <p className="text-lg text--600 dark:text--400 mb-8 leading-relaxed">
             Whether you&apos;re a vendor, procurement officer, or manager — create your account and start streamlining procurement today.
           </p>
 
@@ -108,7 +108,7 @@ export default function RegisterPage() {
               { num: '4.8/5', label: 'Satisfaction' },
             ].map((stat) => (
               <div key={stat.label} className="p-4 rounded-xl bg-white/[0.04] border border-white/[0.06]">
-                <p className="text-2xl font-bold text-emerald-400">{stat.num}</p>
+                <p className="text-2xl font-bold text--600 dark:text--400">{stat.num}</p>
                 <p className="text-xs text-slate-500 mt-1">{stat.label}</p>
               </div>
             ))}
@@ -122,7 +122,7 @@ export default function RegisterPage() {
           {/* Mobile Logo */}
           <div className="flex items-center gap-3 mb-8 lg:hidden">
             <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center">
-              <Zap className="w-5 h-5 text-emerald-400" />
+              <Zap className="w-5 h-5 text--600 dark:text--400" />
             </div>
             <span className="text-xl font-bold tracking-tight">VendorBridge</span>
           </div>
@@ -223,10 +223,10 @@ export default function RegisterPage() {
 
             {/* Vendor-Specific Fields */}
             {selectedRole === 'vendor' && (
-              <div className="space-y-4 p-5 rounded-xl border border-emerald-500/20 bg-emerald-500/[0.03]">
+              <div className="space-y-4 p-5 rounded-xl border border--600/30 dark:border--500/20 bg-emerald-500/[0.03]">
                 <div className="flex items-center gap-2 mb-2">
-                  <Building2 className="w-4 h-4 text-emerald-400" />
-                  <span className="text-sm font-medium text-emerald-400">Vendor Information</span>
+                  <Building2 className="w-4 h-4 text--600 dark:text--400" />
+                  <span className="text-sm font-medium text--600 dark:text--400">Vendor Information</span>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="companyName">Company Name *</Label>

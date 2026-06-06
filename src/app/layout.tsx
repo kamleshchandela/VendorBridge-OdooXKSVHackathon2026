@@ -37,6 +37,14 @@ export default function RootLayout({
           position="top-right"
           richColors
           closeButton
+          theme="light"
+          toastOptions={{
+            style: {
+              background: "#ffffff",
+              border: "1px solid #F0E8EC",
+              color: "#1A1A2E",
+            },
+          }}
         />
       </body>
     </html>

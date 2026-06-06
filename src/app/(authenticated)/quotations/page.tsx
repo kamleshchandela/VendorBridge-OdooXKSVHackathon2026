@@ -19,11 +19,11 @@ export default async function QuotationsPage() {
 
   function getStatusColor(status: string) {
     const m: Record<string, string> = {
-      draft: 'bg-slate-500/10 text-slate-400 border-slate-500/20',
-      submitted: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
-      accepted: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-      rejected: 'bg-red-500/10 text-red-400 border-red-500/20',
-      modified: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
+      draft: 'bg-slate-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
+      submitted: 'bg-blue-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
+      accepted: 'bg-emerald-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
+      rejected: 'bg-red-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
+      modified: 'bg-amber-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
     }
     return m[status] ?? ''
   }
@@ -35,7 +35,7 @@ export default async function QuotationsPage() {
         <p className="text-muted-foreground mt-1">{quotations?.length ?? 0} total quotations</p>
       </div>
 
-      <Card className="bg-card/50 border-border/40">
+      <Card className="bg-card dark:bg-card/50 border-border/40">
         <CardContent className="p-0">
           {!quotations || quotations.length === 0 ? (
             <div className="text-center py-16">
@@ -71,7 +71,7 @@ export default async function QuotationsPage() {
                       </td>
                       <td className="py-3 px-4 text-center">
                         <div className="flex items-center justify-center gap-1">
-                          <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
+                          <Star className="w-3 h-3 text--600 dark:text--400 fill-amber-400" />
                           <span className="text-xs">{Number(q.vendor?.rating ?? 0).toFixed(1)}</span>
                         </div>
                       </td>

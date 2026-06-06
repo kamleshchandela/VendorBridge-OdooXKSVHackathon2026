@@ -42,10 +42,10 @@ const CATEGORIES = ['IT', 'Furniture', 'Logistics', 'Software', 'Stationery', 'O
 
 function getStatusBadge(status: string) {
   const styles: Record<string, string> = {
-    pending: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
-    active: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-    blocked: 'bg-red-500/10 text-red-400 border-red-500/20',
-    suspended: 'bg-slate-500/10 text-slate-400 border-slate-500/20',
+    pending: 'bg-amber-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
+    active: 'bg-emerald-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
+    blocked: 'bg-red-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
+    suspended: 'bg-slate-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
   }
   const labels: Record<string, string> = {
     pending: 'Pending Verification',
@@ -135,7 +135,7 @@ export function VendorManagement({ vendors, userRole }: { vendors: Vendor[]; use
             <DialogContent className="max-w-lg">
               <DialogHeader>
                 <DialogTitle className="flex items-center gap-2">
-                  <Building2 className="w-5 h-5 text-emerald-400" />
+                  <Building2 className="w-5 h-5 text--600 dark:text--400" />
                   Register New Vendor
                 </DialogTitle>
               </DialogHeader>
@@ -225,7 +225,7 @@ export function VendorManagement({ vendors, userRole }: { vendors: Vendor[]; use
       </Tabs>
 
       {/* Vendors Table */}
-      <Card className="bg-card/50 border-border/40">
+      <Card className="bg-card dark:bg-card/50 border-border/40">
         <CardContent className="p-0">
           {filtered.length === 0 ? (
             <div className="text-center py-16">
@@ -265,7 +265,7 @@ export function VendorManagement({ vendors, userRole }: { vendors: Vendor[]; use
                       <td className="py-3 px-4 text-muted-foreground text-xs">{vendor.profile?.phone ?? '-'}</td>
                       <td className="py-3 px-4 text-center">
                         <div className="flex items-center justify-center gap-1">
-                          <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
+                          <Star className="w-3 h-3 text--600 dark:text--400 fill-amber-400" />
                           <span className="text-xs">{Number(vendor.rating).toFixed(1)}</span>
                         </div>
                       </td>
@@ -326,7 +326,7 @@ export function VendorManagement({ vendors, userRole }: { vendors: Vendor[]; use
                   <div>
                     <p className="text-xs text-muted-foreground">Rating</p>
                     <div className="flex items-center gap-1">
-                      <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
+                      <Star className="w-4 h-4 text--600 dark:text--400 fill-amber-400" />
                       <span>{Number(detailVendor.rating).toFixed(1)} / 5</span>
                     </div>
                   </div>
@@ -347,6 +347,46 @@ export function VendorManagement({ vendors, userRole }: { vendors: Vendor[]; use
                   <div>
                     <p className="text-xs text-muted-foreground">Business Address</p>
                     <p className="text-sm mt-1">{detailVendor.business_address}</p>
+                  </div>
+                )}
+                {canManage && detailVendor.status === 'pending' && (
+                  <div className="pt-4 border-t border-border/40 flex justify-end gap-3">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={async () => {
+                        const { updateVendorStatus } = await import('@/app/actions/vendors')
+                        toast.promise(updateVendorStatus(detailVendor.id, 'rejected'), {
+                          loading: 'Rejecting vendor...',
+                          success: () => {
+                            setDetailVendor({ ...detailVendor, status: 'rejected' })
+                            router.refresh()
+                            return 'Vendor rejected'
+                          },
+                          error: 'Failed to reject vendor'
+                        })
+                      }}
+                    >
+                      Reject
+                    </Button>
+                    <Button
+                      size="sm"
+                      className="bg-emerald-600 hover:bg-emerald-700 text-white"
+                      onClick={async () => {
+                        const { updateVendorStatus } = await import('@/app/actions/vendors')
+                        toast.promise(updateVendorStatus(detailVendor.id, 'active'), {
+                          loading: 'Verifying vendor...',
+                          success: () => {
+                            setDetailVendor({ ...detailVendor, status: 'active' })
+                            router.refresh()
+                            return 'Vendor verified and active!'
+                          },
+                          error: 'Failed to verify vendor'
+                        })
+                      }}
+                    >
+                      Verify & Approve
+                    </Button>
                   </div>
                 )}
               </div>

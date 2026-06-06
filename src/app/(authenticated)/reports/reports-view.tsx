@@ -96,55 +96,58 @@ export function ReportsView({ pos, vendors, invoices, rfqs }: {
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="bg-card/50 border-border/40 hover:border-blue-500/30 transition-colors">
+        <Card className="bg-card dark:bg-card/50 border-border/40 hover:border-blue-500/30 transition-colors">
           <CardContent className="p-6 flex flex-col items-center justify-center text-center space-y-2">
-            <p className="text-3xl font-bold text-blue-400">{(totalPOValue / 100000).toFixed(1)} L</p>
+            <p className="text-3xl font-bold text--600 dark:text--400">{(totalPOValue / 100000).toFixed(1)} L</p>
             <p className="text-sm text-blue-500/80 font-medium">total spend</p>
           </CardContent>
         </Card>
-        <Card className="bg-card/50 border-border/40 hover:border-emerald-500/30 transition-colors">
+        <Card className="bg-card dark:bg-card/50 border-border/40 hover:border-emerald-500/30 transition-colors">
           <CardContent className="p-6 flex flex-col items-center justify-center text-center space-y-2">
-            <p className="text-3xl font-bold text-emerald-400">{activeVendors || 28}</p>
+            <p className="text-3xl font-bold text--600 dark:text--400">{activeVendors || 28}</p>
             <p className="text-sm text-emerald-500/80 font-medium">Active vendors</p>
           </CardContent>
         </Card>
-        <Card className="bg-card/50 border-border/40 hover:border-amber-500/30 transition-colors">
+        <Card className="bg-card dark:bg-card/50 border-border/40 hover:border-amber-500/30 transition-colors">
           <CardContent className="p-6 flex flex-col items-center justify-center text-center space-y-2">
-            <p className="text-3xl font-bold text-amber-400">{poFulfillmentPercent || 94}%</p>
+            <p className="text-3xl font-bold text--600 dark:text--400">{poFulfillmentPercent || 94}%</p>
             <p className="text-sm text-amber-500/80 font-medium">PO Fulfillment</p>
           </CardContent>
         </Card>
-        <Card className="bg-card/50 border-border/40 hover:border-red-500/30 transition-colors">
+        <Card className="bg-card dark:bg-card/50 border-border/40 hover:border-red-500/30 transition-colors">
           <CardContent className="p-6 flex flex-col items-center justify-center text-center space-y-2">
-            <p className="text-3xl font-bold text-red-400">{overdueInvoices || 3}</p>
+            <p className="text-3xl font-bold text--600 dark:text--400">{overdueInvoices || 3}</p>
             <p className="text-sm text-red-500/80 font-medium">overdue invoices</p>
           </CardContent>
         </Card>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 bg-card/50 dark:bg-card/20 p-4 sm:p-6 rounded-xl border border-border/30">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 bg-card dark:bg-card/50 dark:bg-card/20 p-4 sm:p-6 rounded-xl border border-border/30">
         
         {/* SPEND BY CATEGORY */}
         <div className="bg-card rounded-xl p-5 border border-border/40 shadow-sm">
           <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-5">Spend by Category</h3>
           <div className="space-y-5">
-            {['IT Hardware', 'Furniture', 'Stationery', 'Logistics'].map((name, i) => {
-              const amounts = [4.8, 3.2, 2.1, 2.3]
-              const pct = amounts[i] / 5 * 100
-              const colors = ['bg-blue-500', 'bg-emerald-500', 'bg-amber-500', 'bg-red-500']
-              const color = colors[i]
+            {categoryData.length > 0 ? categoryData.map((data, i) => {
+              const colors = ['bg-blue-500', 'bg-emerald-500', 'bg-amber-500', 'bg-red-500', 'bg-purple-500', 'bg-pink-500']
+              const color = colors[i % colors.length]
+              const maxSpend = Math.max(...categoryData.map(c => c.spend))
+              const pct = maxSpend > 0 ? (data.spend / maxSpend) * 100 : 0
+              
               return (
-                <div key={name}>
-                  <div className="flex justify-between text-sm mb-1.5">
-                    <span className="font-medium text-foreground/80">{name}</span>
-                    <span className="font-medium">₹{amounts[i]}L</span>
+                <div key={data.name}>
+                  <div className="flex justify-between items-center text-sm mb-1.5 gap-2">
+                    <span className="font-medium text-foreground/80 truncate">{data.name}</span>
+                    <span className="font-medium shrink-0">₹{(data.spend / 100000).toFixed(1)}L</span>
                   </div>
                   <div className="h-2.5 w-full bg-muted/40 rounded-full overflow-hidden">
                     <div className={`h-full ${color} rounded-full`} style={{ width: `${pct}%` }} />
                   </div>
                 </div>
               )
-            })}
+            }) : (
+              <div className="text-sm text-muted-foreground text-center py-8">No category data available</div>
+            )}
           </div>
         </div>
 
@@ -156,23 +159,23 @@ export function ReportsView({ pos, vendors, invoices, rfqs }: {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-border/30">
-                    <th className="text-left font-medium text-muted-foreground py-2.5">Vendor</th>
-                    <th className="text-right font-medium text-muted-foreground py-2.5">Spend (₹)</th>
-                    <th className="text-right font-medium text-muted-foreground py-2.5">POs</th>
+                    <th className="text-left font-medium text-muted-foreground py-2.5 whitespace-nowrap">Vendor</th>
+                    <th className="text-right font-medium text-muted-foreground py-2.5 whitespace-nowrap">Spend (₹)</th>
+                    <th className="text-right font-medium text-muted-foreground py-2.5 whitespace-nowrap">POs</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {[
-                    { name: 'TechCore Ltd', spend: 420000, pos: 6 },
-                    { name: 'Infra Supplies', spend: 310000, pos: 4 },
-                    { name: 'FastLog', spend: 190000, pos: 3 },
-                  ].map((v) => (
-                    <tr key={v.name} className="border-b border-border/20 last:border-0">
-                      <td className="py-3 font-medium text-foreground/80">{v.name}</td>
-                      <td className="py-3 text-right">{(v.spend).toLocaleString('en-IN')}</td>
-                      <td className="py-3 text-right text-muted-foreground">{v.pos}</td>
+                  {vendors.length > 0 ? [...vendors].sort((a, b) => Number(b.total_spend) - Number(a.total_spend)).slice(0, 4).map((v) => (
+                    <tr key={v.id} className="border-b border-border/20 last:border-0">
+                      <td className="py-3 font-medium text-foreground/80 truncate max-w-[120px] sm:max-w-none" title={v.company_name}>{v.company_name}</td>
+                      <td className="py-3 text-right whitespace-nowrap">{(Number(v.total_spend)).toLocaleString('en-IN')}</td>
+                      <td className="py-3 text-right text-muted-foreground whitespace-nowrap">{v.total_pos}</td>
                     </tr>
-                  ))}
+                  )) : (
+                    <tr>
+                      <td colSpan={3} className="py-8 text-center text-muted-foreground">No vendor data available</td>
+                    </tr>
+                  )}
                 </tbody>
               </table>
             </div>

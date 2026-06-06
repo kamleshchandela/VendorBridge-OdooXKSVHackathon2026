@@ -36,15 +36,15 @@ export default function ForgotPasswordPage() {
       <div className="w-full max-w-md relative z-10">
         <div className="flex items-center gap-3 mb-8">
           <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center">
-            <Zap className="w-5 h-5 text-emerald-400" />
+            <Zap className="w-5 h-5 text--600 dark:text--400" />
           </div>
           <span className="text-xl font-bold tracking-tight">VendorBridge</span>
         </div>
 
         {sent ? (
           <div className="text-center space-y-4">
-            <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mx-auto">
-              <Mail className="w-8 h-8 text-emerald-400" />
+            <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border--600/30 dark:border--500/20 flex items-center justify-center mx-auto">
+              <Mail className="w-8 h-8 text--600 dark:text--400" />
             </div>
             <h2 className="text-2xl font-bold">Check your email</h2>
             <p className="text-muted-foreground">We&apos;ve sent a password reset link to your email address.</p>

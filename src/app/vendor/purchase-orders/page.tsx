@@ -21,7 +21,7 @@ export default async function VendorPurchaseOrders() {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold tracking-tight">Purchase Orders</h1>
-      <Card className="bg-card/50 border-border/40">
+      <Card className="bg-card dark:bg-card/50 border-border/40">
         <CardContent className="p-0">
           {!pos || pos.length === 0 ? (
             <div className="text-center py-16">

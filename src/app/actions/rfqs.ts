@@ -310,6 +310,47 @@ export async function selectVendor(rfqId: string, quotationId: string, vendorId:
     metadata: { quotation_id: quotationId, vendor_id: vendorId },
   })
 
+  // Send email to the selected vendor
+  const { data: vendorData } = await supabase
+    .from('vendors')
+    .select(`
+      company_name,
+      profile:profiles!vendors_profile_id_fkey(first_name, last_name, email)
+    `)
+    .eq('id', vendorId)
+    .single()
+
+  const { data: rfqData } = await supabase.from('rfqs').select('rfq_number, title').eq('id', rfqId).single()
+
+  if (vendorData && vendorData.profile?.email && rfqData) {
+    const { sendEmail } = await import('@/lib/resend')
+    const emailHtml = `
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 8px;">
+        <h2 style="color: #059669; margin-top: 0;">Quotation Selected - Congratulations!</h2>
+        <p>Dear ${vendorData.profile.first_name} ${vendorData.profile.last_name},</p>
+        <p>We are pleased to inform you that your quotation for RFQ <strong>${rfqData.rfq_number}</strong> (${rfqData.title}) has been <strong>selected</strong>.</p>
+        
+        <div style="background-color: #f0fdf4; padding: 15px; border-radius: 6px; margin: 20px 0; border-left: 4px solid #059669;">
+          <p style="margin: 0; color: #166534;">Your quotation has now been sent for final management approval. Once approved, you will receive the official Purchase Order.</p>
+        </div>
+
+        <div style="margin: 25px 0; text-align: center;">
+          <a href="${process.env.NEXT_PUBLIC_APP_URL}/login" 
+             style="background-color: #059669; color: #ffffff; padding: 12px 24px; text-decoration: none; font-weight: bold; border-radius: 6px; display: inline-block;">
+            View Quotation Status
+          </a>
+        </div>
+
+        <p>Best regards,<br/>The Procurement Team</p>
+      </div>
+    `
+    await sendEmail({
+      to: vendorData.profile.email,
+      subject: `Quotation Selected: ${rfqData.rfq_number} - ${rfqData.title}`,
+      html: emailHtml,
+    })
+  }
+
   revalidatePath('/rfqs')
   return { success: true }
 }
@@ -369,6 +410,7 @@ export async function selectVendorAndApprove(rfqId: string, quotationId: string,
   })
 
   revalidatePath('/rfqs')
+  revalidatePath(`/rfqs/${rfqId}`)
   revalidatePath('/approvals')
   return { success: true }
 }

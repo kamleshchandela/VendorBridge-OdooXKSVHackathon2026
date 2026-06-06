@@ -29,7 +29,7 @@ export default async function VendorRFQs() {
       )
     `)
     .eq('vendor_id', vendor.id)
-    .order('created_at', { ascending: false })
+    .order('invited_at', { ascending: false })
 
   // Check existing quotations
   const { data: quotations } = await supabase
@@ -47,7 +47,7 @@ export default async function VendorRFQs() {
       </div>
 
       {!assignments || assignments.length === 0 ? (
-        <Card className="bg-card/50 border-border/40">
+        <Card className="bg-card dark:bg-card/50 border-border/40">
           <CardContent className="p-16 text-center">
             <FileText className="w-12 h-12 text-muted-foreground/30 mx-auto mb-3" />
             <p className="text-muted-foreground">No RFQs assigned yet</p>
@@ -63,14 +63,14 @@ export default async function VendorRFQs() {
             const canQuote = !isPastDeadline && ['published', 'responses_open'].includes(rfq.status as string)
 
             return (
-              <Card key={assignment.id as string} className="bg-card/50 border-border/40 hover:shadow-lg transition-all">
+              <Card key={assignment.id as string} className="bg-card dark:bg-card/50 border-border/40 hover:shadow-lg transition-all">
                 <CardContent className="p-5">
                   <div className="flex flex-col sm:flex-row gap-4">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="text-primary font-medium">{rfq.rfq_number as string}</span>
                         <Badge variant="secondary" className="text-xs">{rfq.category as string}</Badge>
-                        {isPastDeadline && <Badge className="bg-red-500/10 text-red-400 border border-red-500/20 text-[10px]">Deadline Passed</Badge>}
+                        {isPastDeadline && <Badge className="bg-red-500/10 text--600 dark:text--400 border border--600/30 dark:border--500/20 text-[10px]">Deadline Passed</Badge>}
                       </div>
                       <h3 className="font-semibold mt-1">{rfq.title as string}</h3>
                       {(rfq.description as string) && <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{rfq.description as string}</p>}
@@ -88,12 +88,12 @@ export default async function VendorRFQs() {
                       {/* Line Items */}
                       <div className="mt-3 flex gap-2 flex-wrap">
                         {((rfq.line_items as Array<{item_name: string; quantity: number; unit: string}>) ?? []).slice(0, 4).map((item, idx) => (
-                          <Badge key={idx} variant="outline" className="text-[10px] bg-muted/30">
+                          <Badge key={idx} variant="outline" className="text-[10px] bg-slate-100 dark:bg-muted/30">
                             {item.item_name} ({item.quantity} {item.unit})
                           </Badge>
                         ))}
                         {((rfq.line_items as unknown[]) ?? []).length > 4 && (
-                          <Badge variant="outline" className="text-[10px] bg-muted/30">
+                          <Badge variant="outline" className="text-[10px] bg-slate-100 dark:bg-muted/30">
                             +{((rfq.line_items as unknown[]).length - 4)} more
                           </Badge>
                         )}
@@ -104,10 +104,10 @@ export default async function VendorRFQs() {
                       {quotation ? (
                         <>
                           <Badge variant="outline" className={
-                            quotation.status === 'submitted' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' :
-                            quotation.status === 'draft' ? 'bg-slate-500/10 text-slate-400 border-slate-500/20' :
-                            quotation.status === 'accepted' ? 'bg-green-500/10 text-green-400 border-green-500/20' :
-                            'bg-muted text-muted-foreground'
+                            quotation.status === 'submitted' ? 'bg-emerald-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20' :
+                            quotation.status === 'draft' ? 'bg-slate-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20' :
+                            quotation.status === 'accepted' ? 'bg-green-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20' :
+                            'bg-slate-100 dark:bg-muted text-muted-foreground'
                           }>
                             <MessageSquareText className="w-3 h-3 mr-1" />
                             {quotation.status.charAt(0).toUpperCase() + quotation.status.slice(1)}

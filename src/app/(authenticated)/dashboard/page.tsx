@@ -52,13 +52,13 @@ function formatCurrency(amount: number): string {
 
 function getStatusColor(status: string) {
   const colors: Record<string, string> = {
-    generated: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
+    generated: 'bg-blue-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
     sent: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20',
-    accepted: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-    delivered: 'bg-green-500/10 text-green-400 border-green-500/20',
-    closed: 'bg-slate-500/10 text-slate-400 border-slate-500/20',
+    accepted: 'bg-emerald-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
+    delivered: 'bg-green-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
+    closed: 'bg-slate-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20',
   }
-  return colors[status] ?? 'bg-muted text-muted-foreground'
+  return colors[status] ?? 'bg-slate-100 dark:bg-muted text-muted-foreground'
 }
 
 export default async function DashboardPage() {
@@ -70,9 +70,9 @@ export default async function DashboardPage() {
       title: 'Active RFQs',
       value: data.activeRfqs,
       icon: FileText,
-      color: 'text-blue-400',
+      color: 'text--600 dark:text--400',
       bgColor: 'bg-blue-500/10',
-      borderColor: 'border-blue-500/20',
+      borderColor: 'border--600/30 dark:border--500/20',
       trend: '+12%',
       trendUp: true,
     },
@@ -80,9 +80,9 @@ export default async function DashboardPage() {
       title: 'Pending Approvals',
       value: data.pendingApprovals,
       icon: Clock,
-      color: 'text-amber-400',
+      color: 'text--600 dark:text--400',
       bgColor: 'bg-amber-500/10',
-      borderColor: 'border-amber-500/20',
+      borderColor: 'border--600/30 dark:border--500/20',
       trend: '-5%',
       trendUp: false,
     },
@@ -90,9 +90,9 @@ export default async function DashboardPage() {
       title: 'PO Value (Month)',
       value: formatCurrency(data.monthlyPOValue),
       icon: Package,
-      color: 'text-emerald-400',
+      color: 'text--600 dark:text--400',
       bgColor: 'bg-emerald-500/10',
-      borderColor: 'border-emerald-500/20',
+      borderColor: 'border--600/30 dark:border--500/20',
       trend: '+18%',
       trendUp: true,
     },
@@ -100,9 +100,9 @@ export default async function DashboardPage() {
       title: 'Overdue Invoices',
       value: data.overdueInvoices,
       icon: AlertTriangle,
-      color: 'text-red-400',
+      color: 'text--600 dark:text--400',
       bgColor: 'bg-red-500/10',
-      borderColor: 'border-red-500/20',
+      borderColor: 'border--600/30 dark:border--500/20',
       trend: '+2',
       trendUp: false,
     },
@@ -121,13 +121,13 @@ export default async function DashboardPage() {
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {kpiCards.map((kpi) => (
-          <Card key={kpi.title} className="bg-card/50 border-border/40 hover:border-border/60 transition-all duration-300 hover:shadow-lg group">
+          <Card key={kpi.title} className="bg-card dark:bg-card/50 border-border/40 hover:border-border/60 transition-all duration-300 hover:shadow-lg group">
             <CardContent className="p-5">
               <div className="flex items-start justify-between">
                 <div className={`w-10 h-10 rounded-lg ${kpi.bgColor} border ${kpi.borderColor} flex items-center justify-center`}>
                   <kpi.icon className={`w-5 h-5 ${kpi.color}`} />
                 </div>
-                <div className={`flex items-center gap-1 text-xs font-medium ${kpi.trendUp ? 'text-emerald-400' : 'text-red-400'}`}>
+                <div className={`flex items-center gap-1 text-xs font-medium ${kpi.trendUp ? 'text--600 dark:text--400' : 'text--600 dark:text--400'}`}>
                   {kpi.trendUp ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
                   {kpi.trend}
                 </div>
@@ -142,11 +142,11 @@ export default async function DashboardPage() {
       </div>
 
       {/* Recent Purchase Orders */}
-      <Card className="bg-card/50 border-border/40">
+      <Card className="bg-card dark:bg-card/50 border-border/40">
         <CardContent className="p-6">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <Package className="w-5 h-5 text-emerald-400" />
+              <Package className="w-5 h-5 text--600 dark:text--400" />
               <h2 className="text-lg font-semibold">Recent Purchase Orders</h2>
             </div>
             <Link href="/purchase-orders">
@@ -176,7 +176,7 @@ export default async function DashboardPage() {
                 </thead>
                 <tbody>
                   {data.recentPOs.map((po: Record<string, unknown>) => (
-                    <tr key={po.id as string} className="border-b border-border/20 hover:bg-muted/30 transition-colors">
+                    <tr key={po.id as string} className="border-b border-border/20 hover:bg-slate-100 dark:bg-muted/30 transition-colors">
                       <td className="py-3 px-2 font-medium text-primary">{po.po_number as string}</td>
                       <td className="py-3 px-2 text-foreground">{(po.vendor as Record<string, string>)?.company_name ?? '-'}</td>
                       <td className="py-3 px-2 text-right font-medium">₹{Number(po.grand_total).toLocaleString('en-IN')}</td>
@@ -205,7 +205,7 @@ export default async function DashboardPage() {
           { label: 'View Invoices', href: '/invoices', icon: Receipt, desc: 'Manage all invoices', color: 'amber' },
         ].map((action) => (
           <Link key={action.label} href={action.href}>
-            <Card className="bg-card/50 border-border/40 hover:border-primary/30 transition-all duration-300 hover:shadow-lg hover:shadow-primary/5 cursor-pointer group">
+            <Card className="bg-card dark:bg-card/50 border-border/40 hover:border-primary/30 transition-all duration-300 hover:shadow-lg hover:shadow-primary/5 cursor-pointer group">
               <CardContent className="p-5 flex items-center gap-4">
                 <div className={`w-11 h-11 rounded-lg bg-${action.color}-500/10 border border-${action.color}-500/20 flex items-center justify-center group-hover:scale-110 transition-transform`}>
                   <action.icon className={`w-5 h-5 text-${action.color}-400`} />

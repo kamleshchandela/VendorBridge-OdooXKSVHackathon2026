@@ -67,7 +67,7 @@ export function ApprovalWorkflow({ approvals, userRole }: { approvals: any[]; us
       <div className="flex items-center gap-3">
         <h1 className="text-2xl font-bold tracking-tight">Approval Requests</h1>
         {pending > 0 && (
-          <Badge className="bg-amber-500/10 text-amber-400 border border-amber-500/20 animate-pulse-slow">
+          <Badge className="bg-amber-500/10 text--600 dark:text--400 border border--600/30 dark:border--500/20 animate-pulse-slow">
             {pending} Pending
           </Badge>
         )}
@@ -83,7 +83,7 @@ export function ApprovalWorkflow({ approvals, userRole }: { approvals: any[]; us
 
       <div className="space-y-4">
         {filtered.length === 0 ? (
-          <Card className="bg-card/50 border-border/40">
+          <Card className="bg-card dark:bg-card/50 border-border/40">
             <CardContent className="p-16 text-center">
               <CheckCircle2 className="w-12 h-12 text-muted-foreground/30 mx-auto mb-3" />
               <p className="text-muted-foreground">No {tab.toLowerCase()} approvals</p>
@@ -91,7 +91,7 @@ export function ApprovalWorkflow({ approvals, userRole }: { approvals: any[]; us
           </Card>
         ) : (
           filtered.map((approval: any) => (
-            <Card key={approval.id} className={`bg-card/50 border-border/40 transition-all hover:shadow-lg ${
+            <Card key={approval.id} className={`bg-card dark:bg-card/50 border-border/40 transition-all hover:shadow-lg ${
               approval.status === 'pending' ? 'border-l-2 border-l-amber-400' : ''
             }`}>
               <CardContent className="p-5">
@@ -103,9 +103,9 @@ export function ApprovalWorkflow({ approvals, userRole }: { approvals: any[]; us
                       <ArrowRight className="w-3 h-3 text-muted-foreground" />
                       <span className="font-semibold">{approval.vendor?.company_name}</span>
                       <Badge variant="outline" className={
-                        approval.status === 'pending' ? 'bg-amber-500/10 text-amber-400 border-amber-500/20' :
-                        approval.status === 'approved' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' :
-                        'bg-red-500/10 text-red-400 border-red-500/20'
+                        approval.status === 'pending' ? 'bg-amber-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20' :
+                        approval.status === 'approved' ? 'bg-emerald-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20' :
+                        'bg-red-500/10 text--600 dark:text--400 border--600/30 dark:border--500/20'
                       }>
                         {approval.status === 'pending' && <Clock className="w-3 h-3 mr-1" />}
                         {approval.status === 'approved' && <CheckCircle2 className="w-3 h-3 mr-1" />}
@@ -129,7 +129,7 @@ export function ApprovalWorkflow({ approvals, userRole }: { approvals: any[]; us
                       <div>
                         <p className="text-xs text-muted-foreground">Vendor Rating</p>
                         <div className="flex items-center gap-1">
-                          <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
+                          <Star className="w-3 h-3 text--600 dark:text--400 fill-amber-400" />
                           <span className="text-sm font-medium">{Number(approval.vendor?.rating ?? 0).toFixed(1)}</span>
                         </div>
                       </div>
@@ -146,7 +146,7 @@ export function ApprovalWorkflow({ approvals, userRole }: { approvals: any[]; us
                     </div>
 
                     {approval.remarks && (
-                      <div className="mt-3 p-2.5 rounded-lg bg-muted/30 border border-border/20">
+                      <div className="mt-3 p-2.5 rounded-lg bg-slate-100 dark:bg-muted/30 border border-border/20">
                         <div className="flex items-center gap-1.5 mb-1">
                           <MessageSquareText className="w-3 h-3 text-muted-foreground" />
                           <span className="text-xs text-muted-foreground font-medium">Remarks</span>
@@ -171,7 +171,7 @@ export function ApprovalWorkflow({ approvals, userRole }: { approvals: any[]; us
                         size="sm"
                         variant="outline"
                         onClick={() => setActionDialog({ type: 'reject', id: approval.id })}
-                        className="border-red-500/30 text-red-400 hover:bg-red-500/10"
+                        className="border-red-500/30 text--600 dark:text--400 hover:bg-red-500/10"
                       >
                         <XCircle className="w-3.5 h-3.5 mr-1.5" />
                         Reject
@@ -191,9 +191,9 @@ export function ApprovalWorkflow({ approvals, userRole }: { approvals: any[]; us
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               {actionDialog?.type === 'approve' ? (
-                <><CheckCircle2 className="w-5 h-5 text-emerald-400" /> Approve Request</>
+                <><CheckCircle2 className="w-5 h-5 text--600 dark:text--400" /> Approve Request</>
               ) : (
-                <><AlertTriangle className="w-5 h-5 text-red-400" /> Reject Request</>
+                <><AlertTriangle className="w-5 h-5 text--600 dark:text--400" /> Reject Request</>
               )}
             </DialogTitle>
           </DialogHeader>

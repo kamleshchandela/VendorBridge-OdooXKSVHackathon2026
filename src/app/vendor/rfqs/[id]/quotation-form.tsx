@@ -122,23 +122,23 @@ export function QuotationForm({ rfq, vendorId, existingQuotation }: {
           <div className="flex items-center gap-3 flex-wrap">
             <h1 className="text-2xl font-bold tracking-tight">{rfq.rfq_number}</h1>
             <Badge variant="secondary">{rfq.category}</Badge>
-            {isPastDeadline && <Badge className="bg-red-500/10 text-red-400 border border-red-500/20">Deadline Passed</Badge>}
-            {isSubmitted && <Badge className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Submitted</Badge>}
-            {isAccepted && <Badge className="bg-green-500/10 text-green-400 border border-green-500/20">Accepted</Badge>}
+            {isPastDeadline && <Badge className="bg-red-500/10 text--600 dark:text--400 border border--600/30 dark:border--500/20">Deadline Passed</Badge>}
+            {isSubmitted && <Badge className="bg-emerald-500/10 text--600 dark:text--400 border border--600/30 dark:border--500/20">Submitted</Badge>}
+            {isAccepted && <Badge className="bg-green-500/10 text--600 dark:text--400 border border--600/30 dark:border--500/20">Accepted</Badge>}
           </div>
           <p className="text-muted-foreground mt-1">{rfq.title}</p>
         </div>
       </div>
 
       {/* RFQ Details */}
-      <Card className="bg-card/50 border-border/40">
+      <Card className="bg-card dark:bg-card/50 border-border/40">
         <CardContent className="p-5">
           <div className="grid grid-cols-2 gap-4">
             <div>
               <p className="text-xs text-muted-foreground">Deadline</p>
               <div className="flex items-center gap-1 mt-1">
                 <Calendar className="w-3 h-3 text-muted-foreground" />
-                <span className={`text-sm font-medium ${isPastDeadline ? 'text-red-400' : ''}`}>
+                <span className={`text-sm font-medium ${isPastDeadline ? 'text--600 dark:text--400' : ''}`}>
                   {new Date(rfq.deadline).toLocaleDateString('en-IN')}
                 </span>
               </div>
@@ -158,10 +158,10 @@ export function QuotationForm({ rfq, vendorId, existingQuotation }: {
       </Card>
 
       {/* Pricing Table */}
-      <Card className="bg-card/50 border-border/40">
+      <Card className="bg-card dark:bg-card/50 border-border/40">
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-base">
-            <IndianRupee className="w-4 h-4 text-emerald-400" />
+            <IndianRupee className="w-4 h-4 text--600 dark:text--400" />
             Your Quotation
           </CardTitle>
         </CardHeader>
@@ -228,7 +228,7 @@ export function QuotationForm({ rfq, vendorId, existingQuotation }: {
                 </tr>
                 <tr className="border-t-2 border-primary/30">
                   <td colSpan={5} className="py-3 px-4 text-right text-sm font-bold">Grand Total</td>
-                  <td className="py-3 px-4 text-right text-lg font-bold text-emerald-400">₹{grandTotal.toLocaleString('en-IN')}</td>
+                  <td className="py-3 px-4 text-right text-lg font-bold text--600 dark:text--400">₹{grandTotal.toLocaleString('en-IN')}</td>
                 </tr>
               </tfoot>
             </table>
@@ -237,7 +237,7 @@ export function QuotationForm({ rfq, vendorId, existingQuotation }: {
       </Card>
 
       {/* Additional Terms */}
-      <Card className="bg-card/50 border-border/40">
+      <Card className="bg-card dark:bg-card/50 border-border/40">
         <CardContent className="p-5 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-2">
@@ -315,9 +315,9 @@ export function QuotationForm({ rfq, vendorId, existingQuotation }: {
       )}
 
       {(isPastDeadline && !isSubmitted && !isAccepted) && (
-        <div className="flex items-center gap-2 p-4 rounded-lg bg-red-500/10 border border-red-500/20">
-          <AlertTriangle className="w-4 h-4 text-red-400" />
-          <span className="text-sm text-red-400">The deadline for this RFQ has passed. Submissions are closed.</span>
+        <div className="flex items-center gap-2 p-4 rounded-lg bg-red-500/10 border border--600/30 dark:border--500/20">
+          <AlertTriangle className="w-4 h-4 text--600 dark:text--400" />
+          <span className="text-sm text--600 dark:text--400">The deadline for this RFQ has passed. Submissions are closed.</span>
         </div>
       )}
     </div>
